@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Organizational Metaphor Quiz</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1 { color: #2c3e50; }
+        .question { margin-bottom: 20px; }
+        .answers label { display: block; margin: 5px 0; }
+        #results { margin-top: 30px; padding: 20px; border: 1px solid #ccc; background-color: #f9f9f9; }
+    </style>
+</head>
+<body>
+    <h1>Organizational Metaphor Quiz</h1>
+    <p>Choose the answer that feels most natural or true to you.</p>
+
+    <form id="quizForm">
+        <div class="question">
+            <h3>1. When you think about how your organization works best, you imagine...</h3>
+            <div class="answers">
+                <label><input type="radio" name="q1" value="Machine"> A finely tuned engine with every part in its place.</label>
+                <label><input type="radio" name="q1" value="Organism"> A living system that adapts to its environment.</label>
+                <label><input type="radio" name="q1" value="Brain"> A network of minds solving problems together.</label>
+                <label><input type="radio" name="q1" value="Culture"> A tribe with shared rituals and values.</label>
+                <label><input type="radio" name="q1" value="Political System"> A battlefield of competing interests.</label>
+                <label><input type="radio" name="q1" value="Psychic Prison"> A place where people are stuck in old patterns.</label>
+                <label><input type="radio" name="q1" value="Flux and Transformation"> A river constantly reshaping its course.</label>
+                <label><input type="radio" name="q1" value="Instrument of Domination"> A hierarchy where power is tightly controlled.</label>
+            </div>
+        </div>
+
+        <div class="question">
+            <h3>2. When things go wrong, your first instinct is to...</h3>
+            <div class="answers">
+                <label><input type="radio" name="q2" value="Machine"> Fix the broken part.</label>
+                <label><input type="radio" name="q2" value="Organism"> Check if the environment has changed.</label>
+                <label><input type="radio" name="q2" value="Brain"> Reassess the decision-making process.</label>
+                <label><input type="radio" name="q2" value="Culture"> Look at how values are being lived.</label>
+                <label><input type="radio" name="q2" value="Political System"> Identify who’s gaining or losing power.</label>
+                <label><input type="radio" name="q2" value="Psychic Prison"> Explore limiting beliefs.</label>
+                <label><input type="radio" name="q2" value="Flux and Transformation"> Embrace the chaos and look for new patterns.</label>
+                <label><input type="radio" name="q2" value="Instrument of Domination"> Reinforce control and discipline.</label>
+            </div>
+        </div>
+
+        <div class="question">
+            <h3>3. Your leadership style is most like...</h3>
+            <div class="answers">
+                <label><input type="radio" name="q3" value="Machine"> An engineer.</label>
+                <label><input type="radio" name="q3" value="Organism"> A gardener.</label>
+                <label><input type="radio" name="q3" value="Brain"> A strategist.</label>
+                <label><input type="radio" name="q3" value="Culture"> A storyteller.</label>
+                <label><input type="radio" name="q3" value="Political System"> A negotiator.</label>
+                <label><input type="radio" name="q3" value="Psychic Prison"> A therapist.</label>
+                <label><input type="radio" name="q3" value="Flux and Transformation"> A surfer.</label>
+                <label><input type="radio" name="q3" value="Instrument of Domination"> A commander.</label>
+            </div>
+        </div>
+
+        <button type="button" onclick="calculateResults()">Submit</button>
+    </form>
+
+    <div id="results"></div>
+
+    <script>
+        function calculateResults() {
+            const form = document.getElementById('quizForm');
+            const answers = new FormData(form);
+            const scores = {};
+
+            for (let [key, value] of answers.entries()) {
+                scores[value] = (scores[value] || 0) + 1;
+            }
+
+            let dominant = null;
+            let maxScore = 0;
+            for (let metaphor in scores) {
+                if (scores[metaphor] > maxScore) {
+                    maxScore = scores[metaphor];
+                    dominant = metaphor;
+                }
+            }
+
+            const descriptions = {
+                "Machine": "You value structure, efficiency, and precision. You see organizations as systems to be optimized.",
+                "Organism": "You believe in adaptability and responsiveness. You see organizations as living systems.",
+                "Brain": "You prioritize intelligence and learning. You see organizations as thinking entities.",
+                "Culture": "You focus on shared values and meaning. You see organizations as communities.",
+                "Political System": "You understand power dynamics and negotiation. You see organizations as arenas of influence.",
+                "Psychic Prison": "You are aware of limiting beliefs and assumptions. You see organizations as shaped by unconscious patterns.",
+                "Flux and Transformation": "You embrace change and flow. You see organizations as constantly evolving.",
+                "Instrument of Domination": "You recognize control and hierarchy. You see organizations as tools of power."
+            };
+
+            const resultText = dominant ? `
+                <h2>You are a "${dominant}"!</h2>
+                <p>${descriptions[dominant]}</p>
+            ` : "<p>Please answer all questions.</p>";
+
+            document.getElementById('results').innerHTML = resultText;
+        }
+    </script>
+</body>
+</html>
